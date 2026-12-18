@@ -2,7 +2,7 @@
 if SHIELD_PPTB_LEFT || SHIELD_PPTB_RIGHT
 
 config ZMK_KEYBOARD_NAME
-    default "PPTB"
+    default "pptb"
 
 config ZMK_SPLIT
     default y
