@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Custom ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+config ZMK_INPUT_PROCESSOR_XY_ROTATE
+    bool "XY Rotation Input Processor"
+    default y
+    depends on ZMK_POINTING && DT_HAS_ZMK_INPUT_PROCESSOR_XY_ROTATE_ENABLED
+    help
+      Enable arbitrary-angle 2D coordinate rotation input processor for
+      pointing devices (cursor movement and scrolling).
+
+config ZMK_INPUT_PROCESSOR_XY_ROTATE_MAX_SLOTS
+    int "Maximum independent listener slots for XY Rotation Input Processor"
+    default 4
+    range 1 16
+    depends on ZMK_INPUT_PROCESSOR_XY_ROTATE
+    help
+      Number of independent state slots indexed by input_device_index so
+      multi-trackball (e.g. double-ball split) listeners do not share state.

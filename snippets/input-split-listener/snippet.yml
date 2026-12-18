@@ -1,3 +1,4 @@
 name: input-split-listener
 append:
   EXTRA_DTC_OVERLAY_FILE: input-split-listener.overlay
+  DTS_EXTRA_CPPFLAGS: -DTORABO_TSUKI_LP_INPUT_SPLIT_LISTENER

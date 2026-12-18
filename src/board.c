@@ -259,7 +259,10 @@ static int split_power_mgmt_init(void) {
     return 0;
 }
 
-INPUT_CALLBACK_DEFINE(DEVICE_DT_GET_OR_NULL(DT_NODELABEL(trackball)) , mouse_input_callback);
+/* Subscribe to all input devices (local pointing_device, split proxy, dial, etc.)
+ * so any pointing activity resets the split BLE power-management idle timer.
+ */
+INPUT_CALLBACK_DEFINE(NULL, mouse_input_callback);
 
 SYS_INIT(split_power_mgmt_init, APPLICATION, CONFIG_APPLICATION_INIT_PRIORITY);
 

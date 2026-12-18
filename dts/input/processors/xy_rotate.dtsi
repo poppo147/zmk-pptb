@@ -1,0 +1,36 @@
+/*
+ * Copyright (c) 2026 Custom ZMK Contributors
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+    /*
+     * Arbitrary-angle 2D rotation for XY cursor events (INPUT_REL_X / INPUT_REL_Y).
+     * Usage: <&zip_xy_rotate 180> or <&zip_xy_rotate (-30)>
+     *   Positive degrees = clockwise (CW), negative = counter-clockwise (CCW).
+     */
+    /omit-if-no-ref/ zip_xy_rotate: zip_xy_rotate {
+        compatible = "zmk,input-processor-xy-rotate";
+        #input-processor-cells = <1>;
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        idle-reset-ms = <200>;
+    };
+
+    /*
+     * Arbitrary-angle 2D rotation for scroll events (INPUT_REL_HWHEEL / INPUT_REL_WHEEL).
+     * Usage: <&zip_scroll_rotate 15> or <&zip_scroll_rotate (-15)>
+     */
+    /omit-if-no-ref/ zip_scroll_rotate: zip_scroll_rotate {
+        compatible = "zmk,input-processor-xy-rotate";
+        #input-processor-cells = <1>;
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_HWHEEL>;
+        y-codes = <INPUT_REL_WHEEL>;
+        idle-reset-ms = <200>;
+    };
+};

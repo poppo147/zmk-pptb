@@ -1,0 +1,105 @@
+/*
+ * Trackball rotation angle & scroll layer configuration
+ *
+ * このファイルは boards/shields/torabo_tsuki_lp/torabo_tsuki_lp.keymap から
+ * 自動で読み込まれるため、Keymap Editor で config/keymap.keymap を編集しても
+ * 設定が上書きされません。
+ *
+ * 角度の符号規約（画面座標系: +X = 右, +Y = 下）:
+ *   正 (+) = 時計回り (CW) に回転
+ *   負 (-) = 反時計回り (CCW) に回転
+ *
+ * 調整の目安:
+ *   - ボールを右に転がしたのにカーソルが「右上」へズレる -> 角度を増やす (+方向 / CW)
+ *   - ボールを右に転がしたのにカーソルが「右下」へズレる -> 角度を減らす (-方向 / CCW)
+ */
+
+#include <dt-bindings/zmk/input_transform.h>
+
+/* ============================================================================
+ * 1. メイン側（Central 側）トラックボールの角度設定
+ * ============================================================================ */
+
+/* センサーの物理実装角度（度）:
+ *   torabo-tsuki LP 標準基板 = 180
+ *   実測補正済（左回し->55分, 上回し->10分 = 時計回りに+60°ズレ -> -60°補正） = 120
+ */
+#define TB_SENSOR_BASE_ANGLE_DEG        120
+
+/* 通常カーソル移動の追加角度オフセット（度） */
+#define TB_CURSOR_ANGLE_OFFSET_DEG      0
+
+/* スクロールモード専用の追加角度オフセット（度）
+ * カーソル移動とは独立して、スクロール操作しやすい角度を指定できます。
+ */
+#define TB_SCROLL_ANGLE_OFFSET_DEG      0
+
+/* ============================================================================
+ * 2. スクロールレイヤー設定
+ * ============================================================================ */
+
+/* スクロールモードを有効にするレイヤー番号
+ *   既定キーマップ:
+ *     layer_2 (2) = 左親指 &lt 2 SPACE ホールド（右手トラックボール時に操作しやすい）
+ *     layer_3 (3) = 右親指 &lt 3 ENTER ホールド（左手トラックボール時に操作しやすい）
+ */
+#define TB_SCROLL_LAYER                 2
+
+/* スクロール感度: 出力 = 入力 * MUL / DIV（DIV が大きいほどゆっくり・細かくなる） */
+#define TB_SCROLL_SCALER_MUL            1
+#define TB_SCROLL_SCALER_DIV            16
+
+/* スクロール方向の反転設定
+ *   INPUT_TRANSFORM_Y_INVERT                            : 縦スクロールのみ反転（ナチュラル方向調整）
+ *   (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT): 縦横どちらも反転
+ *   0                                                   : 反転なし
+ */
+#define TB_SCROLL_TRANSFORM_FLAGS       (INPUT_TRANSFORM_Y_INVERT)
+
+/* ============================================================================
+ * 3. ダブルボール構成時（Peripheral 側トラックボール）の個別角度設定
+ * ============================================================================ */
+#define TB_SPLIT_SENSOR_BASE_ANGLE_DEG   180
+#define TB_SPLIT_CURSOR_ANGLE_OFFSET_DEG 0
+#define TB_SPLIT_SCROLL_ANGLE_OFFSET_DEG 0
+
+/* 最終適用角度（自動計算） */
+#define TB_CURSOR_ROTATION_DEG          (TB_SENSOR_BASE_ANGLE_DEG + TB_CURSOR_ANGLE_OFFSET_DEG)
+#define TB_SCROLL_ROTATION_DEG          (TB_SENSOR_BASE_ANGLE_DEG + TB_SCROLL_ANGLE_OFFSET_DEG)
+#define TB_SPLIT_CURSOR_ROTATION_DEG    (TB_SPLIT_SENSOR_BASE_ANGLE_DEG + TB_SPLIT_CURSOR_ANGLE_OFFSET_DEG)
+#define TB_SPLIT_SCROLL_ROTATION_DEG    (TB_SPLIT_SENSOR_BASE_ANGLE_DEG + TB_SPLIT_SCROLL_ANGLE_OFFSET_DEG)
+
+/* ============================================================================
+ * Input Listener への適用
+ * ============================================================================ */
+
+&pointing_listener {
+    /* 通常時: カーソル移動用の角度回転を適用 */
+    input-processors = <&zip_xy_rotate (TB_CURSOR_ROTATION_DEG)>;
+
+    /* スクロールレイヤー有効時:
+     * process-next を指定しないためベース側の回転はスキップされ、
+     * スクロール専用角度のみで 1 回だけ回転してからスクロールへ変換されます。
+     */
+    scroller {
+        layers = <TB_SCROLL_LAYER>;
+        input-processors = <&zip_xy_rotate (TB_SCROLL_ROTATION_DEG)>,
+                           <&zip_xy_to_scroll_mapper>,
+                           <&zip_scroll_transform TB_SCROLL_TRANSFORM_FLAGS>,
+                           <&zip_scroll_scaler TB_SCROLL_SCALER_MUL TB_SCROLL_SCALER_DIV>;
+    };
+};
+
+#if defined(TORABO_TSUKI_LP_INPUT_SPLIT_LISTENER)
+&pointing_device_split_listener {
+    input-processors = <&zip_xy_rotate (TB_SPLIT_CURSOR_ROTATION_DEG)>;
+
+    scroller {
+        layers = <TB_SCROLL_LAYER>;
+        input-processors = <&zip_xy_rotate (TB_SPLIT_SCROLL_ROTATION_DEG)>,
+                           <&zip_xy_to_scroll_mapper>,
+                           <&zip_scroll_transform TB_SCROLL_TRANSFORM_FLAGS>,
+                           <&zip_scroll_scaler TB_SCROLL_SCALER_MUL TB_SCROLL_SCALER_DIV>;
+    };
+};
+#endif
