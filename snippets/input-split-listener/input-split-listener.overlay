@@ -1,4 +1,4 @@
-/{
+/ {
     split_inputs {
         #address-cells = <1>;
         #size-cells = <0>;
@@ -8,11 +8,9 @@
             reg = <0>;
         };
     };
+};
 
-    pointing_device_split_listener: pointing_device_split_listener {
-        compatible = "zmk,input-listener";
-        device = <&pointing_device_split>;
-        status = "okay";
-        input-processors = <&zip_xy_rotate (180)>;
-    };
+&pointing_device_split_listener {
+    status = "okay";
+    device = <&pointing_device_split>;
 };

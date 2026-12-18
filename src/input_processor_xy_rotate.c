@@ -6,6 +6,7 @@
 
 #define DT_DRV_COMPAT zmk_input_processor_xy_rotate
 
+#include <errno.h>
 #include <string.h>
 
 #include <zephyr/device.h>

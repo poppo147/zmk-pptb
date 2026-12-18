@@ -8,3 +8,7 @@
 &pointing_listener {
     input-processors = <&zip_xy_rotate (180)>;
 };
+
+&pointing_device_split_listener {
+    input-processors = <&zip_xy_rotate (180)>;
+};
