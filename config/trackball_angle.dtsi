@@ -40,10 +40,10 @@
 
 /* スクロールモードを有効にするレイヤー番号
  *   既定キーマップ:
- *     layer_2 (2) = 左親指 &lt 2 SPACE ホールド（右手トラックボール時に操作しやすい）
- *     layer_3 (3) = 右親指 &lt 3 ENTER ホールド（左手トラックボール時に操作しやすい）
+ *     layer_2 (2) = マウスクリック・メディア・IME 層（カーソル操作＋クリック＆ドラッグ用）
+ *     layer_3 (3) = 矢印・スクロール層（D 長押し / ] 長押し / 右親指 MO(3) でスクロール）
  */
-#define TB_SCROLL_LAYER                 2
+#define TB_SCROLL_LAYER                 3
 
 /* スクロール感度: 出力 = 入力 * MUL / DIV（DIV が大きいほどゆっくり・細かくなる） */
 #define TB_SCROLL_SCALER_MUL            1

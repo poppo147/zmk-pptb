@@ -8,27 +8,55 @@
 #include <behaviors/hires_dial.dtsi>
 #endif
 
+&lt {
+    flavor = "balanced";
+    tapping-term-ms = <200>;
+    quick-tap-ms = <175>;
+};
+
+&mt {
+    flavor = "balanced";
+    tapping-term-ms = <200>;
+    quick-tap-ms = <175>;
+};
+
 / {
     combos {
         compatible = "zmk,combos";
 
+        /* Layer 1: F1 + F2 + F3 simultaneous press -> Clear active Bluetooth bond */
         bt_clear {
             bindings = <&bt BT_CLR>;
-            key-positions = <28 29>;
-            layers = <2>;
+            key-positions = <1 2 3>;
+            layers = <1>;
+        };
+
+        /* Layer 1: F4 + F5 simultaneous press -> Next Bluetooth profile */
+        bt_next {
+            bindings = <&bt BT_NXT>;
+            key-positions = <4 5>;
+            layers = <1>;
+        };
+
+        /* Layer 1: F9 + F10 simultaneous press -> Toggle USB / BLE output */
+        out_toggle {
+            bindings = <&out OUT_TOG>;
+            key-positions = <9 10>;
+            layers = <1>;
         };
     };
 
     keymap {
         compatible = "zmk,keymap";
 
+        /* Layer 0: Base (43 keys: 23 Left + 20 Right) */
         layer_0 {
+            display-name = "Base";
             bindings = <
-&kp ESC    &kp N1     &kp N2    &kp N3    &kp N4    &kp N5                                                         &kp N6       &kp N7    &kp N8     &kp N9    &kp N0                &kp BSPC
-&kp TAB    &kp Q      &kp W     &kp E     &kp R     &kp T                                                          &kp Y        &kp U     &kp I      &kp O     &kp P                 &kp BSPC
-&kp CAPS   &kp A      &kp S     &kp D     &kp F     &kp G        &mkp LCLK                  &mkp RCLK              &kp H        &kp J     &kp K      &kp L     &kp SEMI              &kp SQT
-&kp LSHFT  &kp Z      &kp X     &kp C     &kp V     &kp B        &kp SPACE                  &kp RET                &kp N        &kp M     &kp COMMA  &kp DOT   &mt RIGHT_SHIFT FSLH  &kp RSHFT
-&kp LCTRL  &kp LCTRL  &kp LGUI  &kp LALT  &kp BSPC  &lt 2 SPACE  &mt LEFT_SHIFT LANGUAGE_1  &mt RSHIFT LANGUAGE_2  &lt 3 ENTER  &kp BSPC  &kp RALT   &kp RGUI  &kp RCTRL             &kp RCTRL
+&kp ESC        &kp Q  &kp W  &kp E      &kp R       &kp T                                  &kp Y   &kp U      &kp I      &kp O    &kp P     &kp MINUS
+&mt LCTRL TAB  &kp A  &kp S  &lt 3 D    &lt 2 F     &kp G                                  &kp H   &kp J      &kp K      &kp L    &kp SEMI  &kp BSLH
+&kp LSHFT      &kp Z  &kp X  &kp C      &kp V       &kp B                                  &kp N   &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp SQT
+                             &lt 2 LBKT &lt 3 RBKT  &kp RGUI  &lt 2 SPACE  &kp BSPC  &mo 3 &lt 1 ENTER
 #if defined(PPTB_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(PPTB_INPUT_HIRES_DIAL)
@@ -37,28 +65,30 @@
             >;
         };
 
+        /* Layer 1: Numbers, Function keys, Brackets (Right thumb Enter hold) */
         layer_1 {
+            display-name = "Num/Fn";
             bindings = <
-&trans  &trans  &trans  &trans     &trans     &trans                  &trans  &trans     &trans     &trans  &trans  &trans
-&trans  &trans  &trans  &trans     &trans     &trans                  &trans  &trans     &trans     &trans  &trans  &trans
-&trans  &trans  &trans  &mkp RCLK  &mkp LCLK  &trans  &trans  &trans  &trans  &mkp LCLK  &mkp RCLK  &trans  &trans  &trans
-&trans  &trans  &trans  &trans     &trans     &trans  &trans  &trans  &trans  &trans     &trans     &trans  &trans  &trans
+&kp GRAVE  &kp F1  &kp F2  &kp F3    &kp F4    &kp F5                        &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp EQUAL
+&trans     &kp N1  &kp N2  &kp N3    &kp N4    &kp N5                        &kp N6  &kp N7  &kp N8  &kp N9  &kp N0   &trans
+&trans     &trans  &trans  &kp LBKT  &kp RBKT  &trans                        &trans  &trans  &trans  &trans  &trans   &trans
+                           &trans    &trans    &trans  &trans  &trans  &trans &trans
 #if defined(PPTB_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(PPTB_INPUT_HIRES_DIAL)
 &mkp MCLK
 #endif
-&trans  &trans  &trans  &trans     &trans     &trans  &trans  &trans  &trans  &trans     &trans     &trans  &trans  &trans
             >;
         };
 
+        /* Layer 2: Mouse clicks, Media, Brightness, IME (F / [ / Space hold) */
         layer_2 {
+            display-name = "Mouse";
             bindings = <
-&trans  &trans            &trans            &trans      &trans      &trans                      &trans          &trans         &trans            &trans             &trans         &trans
-&trans  &kp LS(NUMBER_1)  &kp LS(NUMBER_2)  &kp LS(N3)  &kp LS(N4)  &kp LS(N5)                  &kp LS(N6)      &kp LS(N7)     &kp LS(N8)        &kp LS(N9)         &kp LS(N0)     &trans
-&trans  &kp N1            &kp N2            &kp N3      &kp N4      &kp N5      &trans  &trans  &kp LEFT_BRACE  &kp MINUS      &kp EQUAL         &kp RIGHT_BRACE    &kp COLON      &trans
-&trans  &kp N6            &kp N7            &kp N8      &kp N9      &kp N0      &trans  &trans  &kp LS(MINUS)   &kp LS(EQUAL)  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH  &trans
-&trans  &trans            &trans            &trans      &trans      &trans      &trans  &trans  &kp TAB         &kp DEL        &trans            &trans             &trans         &trans
+&trans  &trans  &trans  &trans        &trans      &trans                                 &trans  &kp LANGUAGE_2  &kp LANGUAGE_1  &trans  &trans  &trans
+&trans  &trans  &trans  &kp C_VOL_DN  &kp C_MUTE  &kp C_VOL_UP                           &trans  &mkp LCLK       &mkp RCLK       &trans  &trans  &trans
+&trans  &trans  &trans  &kp C_BRI_DN  &trans      &kp C_BRI_UP                           &trans  &trans          &trans          &trans  &trans  &trans
+                        &trans        &trans      &trans        &trans  &kp C_AC_BACK  &trans  &trans
 #if defined(PPTB_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(PPTB_INPUT_HIRES_DIAL)
@@ -67,13 +97,14 @@
             >;
         };
 
+        /* Layer 3: Navigation arrows & Trackball Scroll (D / ] / Right thumb MO(3)) */
         layer_3 {
+            display-name = "Nav/Scr";
             bindings = <
-&trans  &trans   &trans   &trans        &trans        &trans                      &trans            &trans     &trans         &trans     &trans      &trans
-&trans  &kp F1   &kp F2   &kp F3        &kp F4        &kp F5                      &kp HOME          &kp PG_UP  &kp PAGE_DOWN  &kp END    &kp ESCAPE  &trans
-&trans  &kp F6   &kp F7   &kp F8        &kp F9        &kp F10     &trans  &trans  &kp LEFT          &kp DOWN   &kp UP_ARROW   &kp RIGHT  &kp TAB     &trans
-&trans  &kp F11  &kp F12  &out OUT_USB  &out OUT_BLE  &bt BT_NXT  &trans  &trans  &kp SINGLE_QUOTE  &kp DQT    &kp GRAVE      &kp TILDE  &kp PIPE    &trans
-&trans  &trans   &trans   &trans        &kp DELETE    &kp TAB     &trans  &trans  &trans            &trans     &trans         &trans     &trans      &trans
+&trans  &trans  &trans  &trans  &trans  &trans                                 &trans  &trans    &kp UP    &trans     &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                                 &trans  &kp LEFT  &kp DOWN  &kp RIGHT  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                                 &trans  &trans    &trans    &trans     &trans  &trans
+                        &trans  &trans  &trans  &trans  &kp C_AC_BACK  &trans  &trans
 #if defined(PPTB_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(PPTB_INPUT_HIRES_DIAL)

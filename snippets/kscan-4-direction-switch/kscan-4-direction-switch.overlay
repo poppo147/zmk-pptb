@@ -33,14 +33,6 @@
     };
 };
 
-&physical_layout_s {
-    kscan = <&kscan_4_direction_switch_composite>;
-};
-
-&physical_layout_m {
-    kscan = <&kscan_4_direction_switch_composite>;
-};
-
-&physical_layout_l {
+&physical_layout_pptb {
     kscan = <&kscan_4_direction_switch_composite>;
 };
