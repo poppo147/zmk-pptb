@@ -7,3 +7,5 @@ include:
     shield: pptb_right
     snippet: "studio-rpc-usb-uart split-central input-trackball input-listener"
     artifact-name: pptb_right_central
+  - board: bmp_boost
+    shield: settings_reset
