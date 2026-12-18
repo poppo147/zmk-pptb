@@ -18,6 +18,7 @@ manifest:
       revision: main
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
+      # Upstream branch name on sekigon-gonnoc/zmk-driver-paw3222 (contains nRF52 SPIM power-saving patches)
       revision: torabo-tsuki
     - name: zmk-driver-iqs7211e
       remote: sekigon-gonnoc

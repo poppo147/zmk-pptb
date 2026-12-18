@@ -1,8 +1,8 @@
 
-if SHIELD_TORABO_TSUKI_LP_LEFT || SHIELD_TORABO_TSUKI_LP_RIGHT
+if SHIELD_PPTB_LEFT || SHIELD_PPTB_RIGHT
 
 config ZMK_KEYBOARD_NAME
-    default "torabo-tsuki"
+    default "PPTB"
 
 config ZMK_SPLIT
     default y

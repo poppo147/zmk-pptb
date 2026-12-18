@@ -1,7 +1,7 @@
 
 file_format: "1"
-id: torabo_tsuki_lp
-name: torabo_tsuki_lp
+id: pptb
+name: pptb
 type: shield
 features:
   - keys
@@ -10,5 +10,5 @@ outputs:
   - usb
   - ble
 siblings:
-  - torabo_tsuki_lp_left
-  - torabo_tsuki_lp_right
+  - pptb_left
+  - pptb_right

@@ -23,7 +23,7 @@
 
         matrix {
             kscan = <&kscan0>;
-            col-offset = <TORABO_TSUKI_LP_MATRIX_COL_OFFSET>;
+            col-offset = <PPTB_MATRIX_COL_OFFSET>;
         };
 
         4-direction {

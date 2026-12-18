@@ -1,7 +1,7 @@
 /*
  * Trackball rotation angle & scroll layer configuration
  *
- * このファイルは boards/shields/torabo_tsuki_lp/torabo_tsuki_lp.keymap から
+ * このファイルは boards/shields/pptb/pptb.keymap から
  * 自動で読み込まれるため、Keymap Editor で config/keymap.keymap を編集しても
  * 設定が上書きされません。
  *
@@ -21,7 +21,7 @@
  * ============================================================================ */
 
 /* センサーの物理実装角度（度）:
- *   torabo-tsuki LP 標準基板 = 180
+ *   標準センサー向き = 180
  *   実測補正済（左回し->55分, 上回し->10分 = 時計回りに+60°ズレ -> -60°補正） = 120
  */
 #define TB_SENSOR_BASE_ANGLE_DEG        120
@@ -90,7 +90,7 @@
     };
 };
 
-#if defined(TORABO_TSUKI_LP_INPUT_SPLIT_LISTENER)
+#if defined(PPTB_INPUT_SPLIT_LISTENER)
 &pointing_device_split_listener {
     input-processors = <&zip_xy_rotate (TB_SPLIT_CURSOR_ROTATION_DEG)>;
 

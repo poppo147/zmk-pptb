@@ -1,7 +1,7 @@
-#define TORABO_TSUKI_LP_RIGHT 1
-#define TORABO_TSUKI_LP_MATRIX_COL_OFFSET 7
+#define PPTB_RIGHT 1
+#define PPTB_MATRIX_COL_OFFSET 7
 
-#include "torabo_tsuki_lp.dtsi"
+#include "pptb.dtsi"
 #include <input/processors.dtsi>
 #include <input/processors/xy_rotate.dtsi>
 #include <dt-bindings/zmk/input_transform.h>
